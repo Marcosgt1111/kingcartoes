@@ -3,31 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0a0a0a;
-  --bg-surface: #141414;
-  --bg-subtle: #0d0d0d;
-  --bg-deepest: #070707;
-  --gold: #c9a84c;
-  --gold-muted: rgba(201, 168, 76, 0.12);
-  --text-primary: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.5);
-  --text-hint: rgba(255, 255, 255, 0.35);
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-gold: rgba(201, 168, 76, 0.25);
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: #0a0a0a;
+  color: #b8b4aa;
   -webkit-font-smoothing: antialiased;
-}
-
-section[id] {
-  scroll-margin-top: 64px;
 }
 
 ::selection {
@@ -35,34 +22,148 @@ section[id] {
   color: #fff;
 }
 
+:focus-visible {
+  outline: 2px solid #ecd792;
+  outline-offset: 3px;
+}
+
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-screen-xl px-5 md:px-8 lg:px-16;
+    @apply mx-auto w-full max-w-[1440px] px-4 md:px-8 lg:px-10;
   }
 
-  .section-label {
-    @apply text-[10px] font-semibold uppercase tracking-[0.22em] text-gold;
+  .title-lg {
+    @apply text-balance text-[clamp(30px,4.2vw,50px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white;
   }
 
-  .section-title {
-    @apply mt-2 text-[clamp(22px,3.4vw,30px)] font-bold leading-tight text-white;
+  .title-md {
+    @apply text-balance text-[clamp(22px,2.2vw,28px)] font-semibold leading-tight tracking-[-0.02em] text-white;
   }
 
-  .section-subtitle {
-    @apply mt-2 max-w-md text-[13px] leading-relaxed text-white/50;
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center rounded-md border px-6 text-[16px] font-semibold transition-[border-color,filter] duration-300;
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center rounded-md bg-gold px-4 py-2 text-[13px] font-bold text-black transition-colors duration-200 hover:bg-[#d8b95c];
+    @apply btn border-[#ecd792] text-[#14100a];
+    background: linear-gradient(#e2c56f, #c9a84c 35%, #c9a84c 65%, #b08f38);
   }
 
-  .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-md border border-white/[0.15] px-4 py-2 text-[13px] font-medium text-white transition-colors duration-200 hover:border-gold/50 hover:text-gold;
+  .btn-gold:hover {
+    border-color: #fff6d8;
+    filter: brightness(1.07);
   }
+
+  .btn-gold:disabled {
+    opacity: 0.6;
+  }
+
+  .btn-dark {
+    @apply btn border-gold/60 text-white;
+    background: linear-gradient(#2b220b, #151515 35%, #151515 65%, #050505);
+    box-shadow: inset 0 1px 0 rgba(236, 215, 146, 0.35);
+  }
+
+  .btn-dark:hover {
+    border-color: #ecd792;
+  }
+
+  /* moldura de vidro sobre fotografia */
+  .glass {
+    @apply rounded-[14px] border border-white/20 bg-black/25 p-2 md:p-4;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .field {
+    @apply min-h-[52px] w-full rounded-md border border-white/15 bg-[#161514] px-4 text-[16px] text-white placeholder:text-[#8f8b82] transition-colors duration-200 hover:border-white/30;
+  }
+
+  .chip {
+    @apply inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-white/15 bg-[#161514] px-4 text-[15px] text-[#cfcbc1] transition-colors duration-200 hover:border-gold/60;
+  }
+
+  .chip-on {
+    @apply border-gold bg-[#2b220b] text-white;
+  }
+
+  .edge-fade {
+    mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  }
+}
+
+/* acabamentos do cartão */
+.finish {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.finish[data-on="true"] {
+  opacity: 1;
+}
+.finish-verniz {
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.5) 38%,
+    rgba(255, 255, 255, 0.12) 46%,
+    transparent 47%,
+    transparent 58%,
+    rgba(255, 255, 255, 0.28) 60%,
+    transparent 66%
+  );
+}
+.finish-fosco {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+}
+.finish-soft {
+  background: radial-gradient(ellipse at 30% 0%, rgba(255, 226, 170, 0.3), transparent 70%);
+}
+
+/* amostras de material */
+.mat-lona {
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 5px),
+    linear-gradient(160deg, #e0c076, #a9843a);
+}
+.mat-vinil {
+  background: linear-gradient(112deg, transparent 30%, rgba(255, 255, 255, 0.55) 42%, transparent 50%),
+    linear-gradient(160deg, #c8692a, #6b2f12);
+}
+.mat-tecido {
+  background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.14) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px 4px),
+    linear-gradient(160deg, #7c8591, #3a4049);
+}
+
+.route {
+  stroke-dasharray: 6 10;
+  animation: route 1.6s linear infinite;
+}
+@keyframes route {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

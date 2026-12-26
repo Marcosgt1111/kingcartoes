@@ -13,8 +13,9 @@ Site desenvolvido para atender as necessidades do cliente.
 ## 🌟 Funcionalidades
 
 - **Design Responsivo**: O site é totalmente responsivo e pode ser acessado em desktops, tablets e smartphones.
-- **Identidade King of the Kings**: coroa dourada do logo original e o leão como plano de fundo da hero.
-- **Seções**: hero, produtos, como funciona, portfólio, depoimentos, contato e rodapé.
+- **Identidade King of the Kings**: coroa do logo original em dourado e o leão em destaque logo na abertura.
+- **Monte seu pedido**: o visitante escolhe produto, arte e quantidade, e a mensagem sai pronta para o WhatsApp.
+- **Seções**: hero, vitrine com o leão, portfólio, produtos, como funciona, acabamentos e preços, região, depoimentos, pedido, contato e rodapé.
 - **Animações e Transições**: animações suaves de entrada que melhoram a experiência do usuário.
 
 ## 🎨 Design System
@@ -22,10 +23,11 @@ Site desenvolvido para atender as necessidades do cliente.
 | Token | Valor |
 | --- | --- |
 | Fundo principal | `#0a0a0a` |
-| Superfície | `#141414` |
-| Fundo sutil | `#0d0d0d` |
+| Superfície | `#161514` |
+| Fundo sutil | `#0f0e0c` |
 | Dourado | `#c9a84c` |
-| Texto | `#ffffff` / `rgba(255,255,255,0.5)` |
+| Texto | `#ffffff` / `#b8b4aa` |
+| Tons de apoio (foto do leão) | `#c06a2c`, `#e3c182`, `#6d7682` |
 | Fonte | Inter (Google Fonts) |
 
 ## 📂 Estrutura
@@ -33,7 +35,7 @@ Site desenvolvido para atender as necessidades do cliente.
 ```
 src/
 ├── app/            # layout, página e estilos globais
-├── components/     # Navbar, Hero, Produtos, Portfólio, Depoimentos, CTA, Footer
+├── components/     # uma seção por arquivo, mais Navbar, Footer, Logo e BusinessCard
 └── lib/data.ts     # produtos, depoimentos, etapas e links
 ```
   

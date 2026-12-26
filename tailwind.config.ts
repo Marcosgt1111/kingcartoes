@@ -22,13 +22,15 @@ const config: Config = {
         gold: "0 12px 30px -14px rgba(201,168,76,0.45)",
       },
       keyframes: {
+        marquee: { to: { transform: "translateX(-100%)" } },
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(14px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        "fade-up": "fade-up 0.5s ease-out both",
+        "fade-up": "fade-up 0.7s ease-out both",
+        marquee: "marquee 60s linear infinite",
       },
     },
   },
