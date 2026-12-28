@@ -4,7 +4,7 @@ Site desenvolvido para atender as necessidades do cliente.
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Next.js 14 (App Router)**: Framework React para desenvolvimento web.
+- **Next.js 16 (App Router)**: Framework React para desenvolvimento web.
 - **TypeScript**: Tipagem estática em todos os componentes e dados.
 - **TailwindCSS**: Utilitários CSS com design tokens próprios (dark + dourado).
 - **Framer Motion**: Animações de entrada suaves conforme o scroll.
