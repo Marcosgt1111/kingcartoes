@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Logo from "@/components/Logo";
 import { navLinks, products, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/data";
 
@@ -12,7 +11,7 @@ const Footer = () => (
     <div className="grid gap-12 md:grid-cols-[6fr_6fr]">
       <div className="flex flex-col justify-between gap-10">
         <p className="max-w-[560px] text-balance text-[clamp(28px,3.8vw,48px)] font-medium leading-[1.12] tracking-[-0.03em] text-[#98948a]">
-          Impressão profissional no Vale do Paraíba desde 2019.
+          Impressão profissional no Vale do Paraíba desde 1998.
         </p>
         <a
           href={WHATSAPP_URL}
@@ -29,13 +28,13 @@ const Footer = () => (
           <div key={group.title}>
             <h2 className="mb-2 text-[16px] font-semibold text-white">{group.title}</h2>
             {group.links.map((link) => (
-              <Link
+              <a
                 key={link.label}
                 href={link.href}
                 className="flex min-h-[40px] items-center text-[16px] transition-colors duration-200 hover:text-white"
               >
                 {link.label}
-              </Link>
+              </a>
             ))}
           </div>
         ))}

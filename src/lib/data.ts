@@ -24,7 +24,7 @@ export const products: Product[] = [
   {
     slug: "cartao-de-visita",
     name: "Cartão de Visita",
-    price: "R$ 90",
+    price: "R$ 120",
     desc: "Verniz, fosco ou soft touch",
     image: "/images/site/cartao_cliente.webp",
     backdrop: "linear-gradient(165deg,#e3c182,#a87b34)",
@@ -33,7 +33,7 @@ export const products: Product[] = [
   {
     slug: "folhetos",
     name: "Folhetos",
-    price: "R$ 350",
+    price: "R$ 350",
     desc: "Ideal para divulgação",
     image: "/images/site/panfleto.webp",
     backdrop: "linear-gradient(165deg,#6d7682,#2b3038)",
@@ -42,7 +42,7 @@ export const products: Product[] = [
   {
     slug: "banners",
     name: "Banners",
-    price: "R$ 120",
+    price: "R$ 120",
     desc: "Lona, vinil ou tecido",
     image: "/images/site/banner.webp",
     backdrop: "linear-gradient(165deg,#c06a2c,#5a2810)",
@@ -51,7 +51,7 @@ export const products: Product[] = [
   {
     slug: "placas",
     name: "Placas",
-    price: "R$ 50",
+    price: "R$ 50",
     desc: "Fachadas chamativas",
     image: "/images/site/placas.webp",
     backdrop: "linear-gradient(165deg,#d9b06a,#8d5f22)",
@@ -60,7 +60,7 @@ export const products: Product[] = [
   {
     slug: "imas",
     name: "Imãs de Geladeira",
-    price: "R$ 350",
+    price: "R$ 350",
     desc: "Brindes para clientes",
     image: "/images/site/ima.webp",
     backdrop: "linear-gradient(165deg,#59616b,#22262c)",
@@ -69,7 +69,7 @@ export const products: Product[] = [
   {
     slug: "taloes",
     name: "Talões e Blocos",
-    price: "R$ 280",
+    price: "R$ 280",
     desc: "Organize seu negócio",
     image: "/images/site/talao.webp",
     backdrop: "linear-gradient(165deg,#a9531f,#47200d)",

@@ -11,6 +11,8 @@
   "dependencies": {
     "@formspree/react": "^2.5.1",
     "@vercel/speed-insights": "^1.1.0",
+    "embla-carousel-react": "^8.6.0",
+    "embla-carousel-wheel-gestures": "^8.1.0",
     "framer-motion": "^11.15.0",
     "next": "14.2.15",
     "react": "^18",

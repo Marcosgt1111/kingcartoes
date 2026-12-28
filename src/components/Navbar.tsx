@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/Logo";
 import { navLinks, products, WHATSAPP_URL } from "@/lib/data";
@@ -33,7 +32,7 @@ const Navbar = () => {
 
   const productGrid = (close: () => void) =>
     products.map((product) => (
-      <Link
+      <a
         key={product.slug}
         href={`#${product.slug}`}
         onClick={close}
@@ -49,7 +48,7 @@ const Navbar = () => {
           <span className="block text-[15px] font-semibold text-white">{product.name}</span>
           <span className="block text-[13px] text-[#a8a49a]">{product.desc}</span>
         </span>
-      </Link>
+      </a>
     ));
 
   return (
@@ -58,7 +57,7 @@ const Navbar = () => {
       onMouseLeave={() => setMenu(false)}
       className="fixed inset-x-0 top-0 z-50 bg-ink/85 backdrop-blur-md"
     >
-      <div className="container-page flex h-[72px] items-center justify-between gap-4 lg:h-20">
+      <div className="container-page flex h-[72px] items-center justify-between gap-4 lg:h-[88px]">
         <Logo />
 
         <nav className="hidden items-center lg:flex" aria-label="Principal">
@@ -85,14 +84,14 @@ const Navbar = () => {
                 </svg>
               </button>
             ) : (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
                 onMouseEnter={() => setMenu(false)}
                 className="flex min-h-[44px] items-center px-4 text-[15px] text-[#b8b4aa] transition-colors duration-200 hover:text-white"
               >
                 {link.label}
-              </Link>
+              </a>
             )
           )}
         </nav>
@@ -130,7 +129,7 @@ const Navbar = () => {
 
       <div
         id="menu-produtos"
-        className={`absolute left-1/2 top-[76px] hidden w-[760px] -translate-x-1/2 rounded-xl border border-white/10 bg-[#121110] p-4 shadow-card transition-[opacity,visibility] duration-200 lg:block ${
+        className={`absolute left-1/2 top-[84px] hidden w-[760px] -translate-x-1/2 rounded-xl border border-white/10 bg-[#1b1711] p-4 shadow-card transition-[opacity,visibility] duration-200 lg:block ${
           menu ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
@@ -143,18 +142,18 @@ const Navbar = () => {
           aria-label="Principal"
           className="container-page h-[calc(100dvh-72px)] overflow-y-auto bg-ink pb-8 lg:hidden"
         >
-          <div className="grid gap-1 rounded-xl bg-[#161514] p-2 sm:grid-cols-2">
+          <div className="grid gap-1 rounded-xl bg-[#201b14] p-2 sm:grid-cols-2">
             {productGrid(() => setOpen(false))}
           </div>
           {navLinks.slice(1).map((link) => (
-            <Link
+            <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
               className="flex min-h-[56px] items-center border-b border-white/10 px-2 text-[17px] text-white last:border-0"
             >
               {link.label}
-            </Link>
+            </a>
           ))}
         </nav>
       )}

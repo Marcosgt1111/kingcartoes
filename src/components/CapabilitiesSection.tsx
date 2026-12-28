@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { useState, type ReactNode } from "react";
 import BusinessCard from "@/components/BusinessCard";
+import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import { products } from "@/lib/data";
 
@@ -18,8 +20,16 @@ const materials = [
   { id: "tecido", label: "Tecido" },
 ];
 
-const Panel = ({ className = "", children }: { className?: string; children: ReactNode }) => (
-  <div className={`relative overflow-hidden rounded-[14px] bg-[#161514] ${className}`}>{children}</div>
+const Panel = ({ className = "", delay = 0, children }: { className?: string; delay?: number; children: ReactNode }) => (
+  <motion.div
+    initial={{ opacity: 0 }}
+    whileInView={{ opacity: 1 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.7, delay, ease: "easeOut" }}
+    className={`relative overflow-hidden rounded-[14px] bg-[#201b14] ${className}`}
+  >
+    {children}
+  </motion.div>
 );
 
 const FinishPanel = () => {
@@ -57,8 +67,9 @@ const FinishPanel = () => {
 const nodes = ["left-[3.5%] top-[17%]", "left-[50%] top-[5%]", "left-[95%] top-[17%]", "left-[10.5%] top-[91%]", "left-[86%] top-[91%]"];
 
 const CapabilitiesSection = () => (
-  <section aria-labelledby="capacidades" className="container-page py-20 md:py-28">
-    <Reveal>
+  <section aria-labelledby="capacidades" className="overflow-x-clip pb-20 pt-14 md:pb-28 md:pt-20">
+    <Marquee words={["Verniz", "Fosco", "Soft touch", "Lona", "Vinil", "Tecido"]} />
+    <Reveal className="container-page mt-10 md:mt-20">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col justify-end py-4 md:min-h-[260px] md:pr-6">
@@ -73,7 +84,7 @@ const CapabilitiesSection = () => (
         </div>
 
         <div className="flex flex-col gap-4">
-          <Panel className="flex-1 p-6 md:p-7">
+          <Panel delay={0.12} className="flex-1 p-6 md:p-7">
             <h3 className="title-md">Preços a partir de</h3>
             <dl className="mt-5">
               {products.map((product) => (
@@ -89,7 +100,7 @@ const CapabilitiesSection = () => (
               ))}
             </dl>
           </Panel>
-          <Panel className="p-6 md:p-7">
+          <Panel delay={0.24} className="p-6 md:p-7">
             <h3 className="title-md">Arte criada ou ajustada</h3>
             <p className="mt-1 text-[16px]">Nossa equipe cuida do layout do seu material.</p>
             <div className="relative mx-auto mb-2 mt-9 w-[82%]" aria-hidden>
@@ -97,7 +108,7 @@ const CapabilitiesSection = () => (
               {nodes.map((node) => (
                 <span
                   key={node}
-                  className={`absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 border border-[#ecd792] bg-[#161514] ${node}`}
+                  className={`absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 border border-[#ecd792] bg-[#201b14] ${node}`}
                 />
               ))}
             </div>
@@ -105,7 +116,7 @@ const CapabilitiesSection = () => (
         </div>
 
         <div className="flex flex-col gap-4 md:col-span-2 md:flex-row lg:col-span-1 lg:flex-col">
-          <Panel className="p-6 md:flex-1 md:p-7 lg:flex-none">
+          <Panel delay={0.3} className="p-6 md:flex-1 md:p-7 lg:flex-none">
             <h3 className="title-md">Materiais para banner</h3>
             <div className="mt-6 grid grid-cols-3 gap-2">
               {materials.map((material) => (
@@ -116,7 +127,7 @@ const CapabilitiesSection = () => (
               ))}
             </div>
           </Panel>
-          <Panel className="min-h-[420px] flex-1 bg-[linear-gradient(170deg,#c06a2c,#47200d)] p-6 md:p-7">
+          <Panel delay={0.42} className="min-h-[420px] flex-1 bg-[linear-gradient(170deg,#c06a2c,#47200d)] p-6 md:p-7">
             <h3 className="title-md">Wind banner</h3>
             <p className="mt-1 max-w-[180px] text-[16px] text-white/90">Sua marca vista de longe, na calçada.</p>
             <div className="absolute bottom-4 right-6 top-6 w-[52%]">

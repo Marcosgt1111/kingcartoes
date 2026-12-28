@@ -8,7 +8,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0a0a0a",
+        ink: "#15110c",
         surface: "#141414",
         subtle: "#0d0d0d",
         deepest: "#070707",

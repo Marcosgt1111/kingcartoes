@@ -7,7 +7,7 @@ const stats = [
 ];
 
 const HeroSection = () => (
-  <section id="inicio" className="container-page pb-10 pt-[128px] text-center md:pb-14 md:pt-[152px]">
+  <section id="inicio" className="container-page pb-10 pt-[128px] text-center md:pb-14 md:pt-[156px]">
     <div className="mx-auto max-w-[1000px] animate-fade-up">
       <h1 className="text-balance text-[clamp(38px,6.4vw,76px)] font-semibold leading-[1.02] tracking-[-0.04em] text-white">
         Sua marca com presença que impressiona

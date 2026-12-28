@@ -66,7 +66,7 @@ const OrderSection = () => {
         </div>
 
         <div className="mt-12 grid overflow-hidden rounded-[14px] border border-white/10 lg:grid-cols-[7fr_5fr]">
-          <div className="space-y-8 bg-[#121110] p-5 md:p-9">
+          <div className="space-y-8 bg-[#1b1711] p-5 md:p-9">
             <Chips
               legend="Produto"
               name="produto"

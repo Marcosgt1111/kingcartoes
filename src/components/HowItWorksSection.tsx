@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import BusinessCard from "@/components/BusinessCard";
 import Reveal from "@/components/Reveal";
@@ -17,9 +18,9 @@ const Bubble = ({ mine = false, children }: { mine?: boolean; children: ReactNod
 );
 
 const QuoteVisual = () => (
-  <div className="flex w-full flex-col gap-3 rounded-lg bg-[#121110] p-4 md:p-6">
+  <div className="flex w-full flex-col gap-3 rounded-lg bg-[#1b1711] p-4 md:p-6">
     <div className="mb-2 flex items-center gap-3 border-b border-white/10 pb-4">
-      <Image src="/images/site/coroa.svg" alt="" width={36} height={19} className="h-auto w-8" />
+      <Image src="/images/site/king-of-the-kings.svg" alt="" width={470} height={530} className="h-12 w-auto" />
       <span className="text-[16px] font-semibold text-white">King Cartões</span>
     </div>
     <Bubble mine>Olá! Preciso de cartões de visita para a minha empresa.</Bubble>
@@ -113,11 +114,21 @@ const HowItWorksSection = () => {
               }`}
             >
               <span
-                className={`block text-[clamp(17px,2.6vw,34px)] font-semibold tracking-[-0.02em] ${
+                className={`flex items-center justify-between gap-2 pr-1 text-[clamp(17px,2.6vw,34px)] font-semibold tracking-[-0.02em] ${
                   index === active ? "text-white" : "text-[#98948a]"
                 }`}
               >
                 {verbs[index]}
+                {index < steps.length - 1 && (
+                  <span
+                    aria-hidden
+                    className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1d1b17] text-gold md:flex"
+                  >
+                    <svg viewBox="0 0 20 20" className="w-4">
+                      <path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                    </svg>
+                  </span>
+                )}
               </span>
               <span className="mt-2 hidden text-[16px] leading-relaxed text-[#b8b4aa] md:block">{step.desc}</span>
             </button>
@@ -136,13 +147,23 @@ const HowItWorksSection = () => {
             src="/images/site/savana.webp"
             alt=""
             fill
+            loading="eager"
             sizes="(max-width: 768px) 1100px, 1360px"
             className="object-cover"
           />
           <div className="absolute inset-0 bg-black/25" />
-          <div key={active} className={`glass relative w-full animate-fade-up ${widths[active]}`}>
-            {visuals[active]}
-          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className={`relative w-full ${widths[active]}`}
+            >
+              <div className="glass">{visuals[active]}</div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </Reveal>
     </section>

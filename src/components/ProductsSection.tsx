@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { motion, MotionConfig } from "framer-motion";
+import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import { products, WHATSAPP_URL, whatsappLink, type Product } from "@/lib/data";
 
@@ -19,22 +21,31 @@ const ProductCard = ({ product }: { product: Product }) => (
           alt={product.name}
           fill
           sizes="(max-width: 768px) 92vw, 44vw"
-          className="object-contain p-[9%] drop-shadow-[0_24px_24px_rgba(0,0,0,0.35)] transition-transform duration-700 group-hover:scale-[1.03]"
+          className="object-contain px-[9%] pb-[24%] pt-[5%] drop-shadow-[0_24px_24px_rgba(0,0,0,0.35)] transition-transform duration-700 group-hover:scale-[1.03]"
         />
         {product.featured && (
           <span className="absolute left-4 top-4 rounded-md bg-[#14100a] px-3 py-1.5 text-[13px] font-semibold text-gold">
             Popular
           </span>
         )}
+        <MotionConfig reducedMotion="user">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-xl border border-white/20 bg-black/55 px-4 py-3 text-[15px] text-white backdrop-blur-xl md:inset-x-6 md:bottom-6 md:px-5"
+          >
+            <span>{product.desc}</span>
+            <span className="shrink-0 text-right leading-tight">
+              <span className="block text-[13px] text-white/80">a partir de</span>
+              <strong className="text-[20px] font-semibold tracking-[-0.02em] text-[#f0d98f]">{product.price}</strong>
+            </span>
+          </motion.div>
+        </MotionConfig>
       </div>
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div>
-          <h3 className="title-md">{product.name}</h3>
-          <p className="mt-1 text-[16px]">{product.desc}</p>
-          <p className="mt-2 text-[16px]">
-            a partir de <strong className="font-semibold text-gold">{product.price}</strong>
-          </p>
-        </div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <h3 className="title-md">{product.name}</h3>
         <a
           href={whatsappLink(
             `Olá! Vim pelo site da King Cartões e gostaria de um orçamento de ${product.name}.`
@@ -89,21 +100,8 @@ const ProductsSection = () => {
   }, []);
 
   return (
-    <section id="produtos" className="overflow-x-clip pb-20 md:pb-28">
-      <div className="edge-fade flex overflow-hidden whitespace-nowrap py-6" aria-hidden>
-        {[0, 1].map((copy) => (
-          <div key={copy} className="flex shrink-0 animate-marquee">
-            {words.map((word) => (
-              <span
-                key={word}
-                className="px-8 text-[clamp(30px,4vw,52px)] font-medium tracking-[-0.03em] text-[#4a463d] md:px-12"
-              >
-                {word}
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
+    <section id="produtos" className="overflow-x-clip pb-20 pt-10 md:pb-28 md:pt-16">
+      <Marquee words={words} />
 
       <div ref={root} className="container-page mt-12 grid gap-x-10 md:mt-20 lg:grid-cols-[180px_1fr]">
         <nav aria-label="Produtos" className="sticky top-32 hidden self-start lg:block">

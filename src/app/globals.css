@@ -12,7 +12,11 @@ html {
 }
 
 body {
-  background-color: #0a0a0a;
+  position: relative;
+  background-color: #15110c;
+  background-image: radial-gradient(ellipse 60% 22% at 100% 22%, rgba(192, 106, 44, 0.26), transparent),
+    radial-gradient(ellipse 60% 26% at 0% 72%, rgba(201, 168, 76, 0.18), transparent);
+  background-size: 100% 2400px;
   color: #b8b4aa;
   -webkit-font-smoothing: antialiased;
 }
@@ -25,6 +29,28 @@ body {
 :focus-visible {
   outline: 2px solid #ecd792;
   outline-offset: 3px;
+}
+
+/* Fundo: grão de papel fixo, luz quente e retícula de impressão ao longo da página. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/images/site/papel.webp") 0 0 / 320px;
+}
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(226, 190, 100, 0.5) 1.5px, transparent 2px) 0 0 / 13px 13px;
+  mask: radial-gradient(ellipse 46% 21% at 100% 34%, rgba(0, 0, 0, 0.6), transparent) 0 0 / 100% 2400px,
+    radial-gradient(ellipse 46% 21% at 0% 78%, rgba(0, 0, 0, 0.6), transparent) 0 0 / 100% 2400px;
+  -webkit-mask: radial-gradient(ellipse 46% 21% at 100% 34%, rgba(0, 0, 0, 0.6), transparent) 0 0 / 100% 2400px,
+    radial-gradient(ellipse 46% 21% at 0% 78%, rgba(0, 0, 0, 0.6), transparent) 0 0 / 100% 2400px;
 }
 
 @layer components {
@@ -76,11 +102,11 @@ body {
   }
 
   .field {
-    @apply min-h-[52px] w-full rounded-md border border-white/15 bg-[#161514] px-4 text-[16px] text-white placeholder:text-[#8f8b82] transition-colors duration-200 hover:border-white/30;
+    @apply min-h-[52px] w-full rounded-md border border-white/15 bg-[#201b14] px-4 text-[16px] text-white placeholder:text-[#8f8b82] transition-colors duration-200 hover:border-white/30;
   }
 
   .chip {
-    @apply inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-white/15 bg-[#161514] px-4 text-[15px] text-[#cfcbc1] transition-colors duration-200 hover:border-gold/60;
+    @apply inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-white/15 bg-[#201b14] px-4 text-[15px] text-[#cfcbc1] transition-colors duration-200 hover:border-gold/60;
   }
 
   .chip-on {
@@ -139,21 +165,34 @@ body {
     linear-gradient(160deg, #7c8591, #3a4049);
 }
 
-.route {
-  stroke-dasharray: 6 10;
-  animation: route 1.6s linear infinite;
+/* linhas douradas em diagonal atrás do portfólio */
+.gold-lines {
+  position: absolute;
+  inset: 0 -20%;
+  pointer-events: none;
+  background: repeating-linear-gradient(115deg, rgba(201, 168, 76, 0.13) 0 1px, transparent 1px 26px);
+  mask-image: linear-gradient(transparent, #000 40%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 40%, transparent);
+  animation: drift 30s ease-in-out infinite;
 }
-@keyframes route {
-  to {
-    stroke-dashoffset: -16;
+@keyframes drift {
+  50% {
+    transform: translateX(10%);
   }
 }
 
-.no-scrollbar {
-  scrollbar-width: none;
+/* lona balançando de leve, presa pelo alto */
+.banner-sway {
+  transform-origin: 50% 0;
+  animation: sway 7s ease-in-out infinite alternate;
 }
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+@keyframes sway {
+  from {
+    transform: rotate(-0.7deg);
+  }
+  to {
+    transform: rotate(0.7deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,5 @@
 import HeroSection from "@/components/HeroSection";
+import { CardBanner, DuoBanner, StreetBanner } from "@/components/Banners";
 import ShowcaseSection from "@/components/ShowcaseSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import ProductsSection from "@/components/ProductsSection";
@@ -15,9 +16,12 @@ export default function Home() {
       <HeroSection />
       <ShowcaseSection />
       <PortfolioSection />
+      <CardBanner />
       <ProductsSection />
       <HowItWorksSection />
+      <DuoBanner />
       <CapabilitiesSection />
+      <StreetBanner />
       <RegionSection />
       <TestimonialsSection />
       <OrderSection />

@@ -22,8 +22,8 @@ Site desenvolvido para atender as necessidades do cliente.
 
 | Token | Valor |
 | --- | --- |
-| Fundo principal | `#0a0a0a` |
-| Superfície | `#161514` |
+| Fundo principal | `#15110c` com textura de papel e retícula |
+| Superfície | `#201b14` |
 | Fundo sutil | `#0f0e0c` |
 | Dourado | `#c9a84c` |
 | Texto | `#ffffff` / `#b8b4aa` |
