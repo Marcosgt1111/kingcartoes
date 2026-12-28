@@ -2,15 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
-const cities = [
-  { name: "Jacareí", lon: -45.966, lat: -23.305 },
-  { name: "São José dos Campos", lon: -45.887, lat: -23.179 },
-  { name: "Taubaté", lon: -45.555, lat: -23.026 },
-  { name: "Pindamonhangaba", lon: -45.461, lat: -22.924 },
-  { name: "Guaratinguetá", lon: -45.193, lat: -22.816 },
-  { name: "Lorena", lon: -45.125, lat: -22.731 },
-  { name: "Cruzeiro", lon: -44.963, lat: -22.577 },
+/** Traçado ilustrativo do vale, sem indicar cidades ou área de entrega. */
+const course = [
+  [-45.966, -23.305],
+  [-45.887, -23.179],
+  [-45.555, -23.026],
+  [-45.461, -22.924],
+  [-45.193, -22.816],
+  [-45.125, -22.731],
+  [-44.963, -22.577],
 ];
+const label = { name: "Vale do Paraíba", lon: -45.461, lat: -22.924 };
 
 const GRID = 44;
 const PITCH = 0.72;
@@ -66,10 +68,12 @@ const ValleyMap = () => {
         if (quad.every((v) => vertices[v].inside)) cells.push(quad);
       }
     }
-    const pins = cities.map((city) => {
-      const p = place(city.lon, city.lat);
-      return { ...city, ...p, y: height(p.x, p.z) + 0.02, alpha: 0 };
-    });
+    const lift = (lon: number, lat: number) => {
+      const p = place(lon, lat);
+      return { ...p, y: height(p.x, p.z) + 0.02 };
+    };
+    const path = course.map(([lon, lat]) => lift(lon, lat));
+    const pin = lift(label.lon, label.lat);
 
     const project = (x: number, y: number, z: number) => {
       const rx = x * Math.cos(angle) - z * Math.sin(angle);
@@ -103,9 +107,12 @@ const ValleyMap = () => {
           ctx.stroke();
         });
 
-      const spots = pins.map((pin) => ({ pin, ...project(pin.x, pin.y, pin.z) }));
       ctx.beginPath();
-      spots.forEach((s, i) => (i ? ctx.lineTo(s.x, s.y) : ctx.moveTo(s.x, s.y)));
+      path.forEach((point, i) => {
+        const p = project(point.x, point.y, point.z);
+        if (i) ctx.lineTo(p.x, p.y);
+        else ctx.moveTo(p.x, p.y);
+      });
       ctx.strokeStyle = "#ecd792";
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 7]);
@@ -113,49 +120,30 @@ const ValleyMap = () => {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const text = width < 480 ? 12 : 14;
+      const spot = project(pin.x, pin.y, pin.z);
+      const text = width < 480 ? 14 : 17;
       ctx.font = `600 ${text}px ${font}`;
       ctx.textBaseline = "middle";
-      const taken: { l: number; r: number; t: number; b: number }[] = [];
-      const pills = [...spots]
-        .sort((a, b) => a.depth - b.depth)
-        .map((spot) => {
-          const w = ctx.measureText(spot.pin.name).width + 24;
-          const h = text + 16;
-          const l = Math.min(width - w - 2, Math.max(2, spot.x - w / 2));
-          const t = spot.y - h - 14;
-          const free = taken.every((b) => l > b.r + 4 || l + w < b.l - 4 || t > b.b + 4 || t + h < b.t - 4);
-          if (free) taken.push({ l, r: l + w, t, b: t + h });
-          spot.pin.alpha = still ? Number(free) : spot.pin.alpha + (Number(free) - spot.pin.alpha) * 0.14;
-          return { ...spot, w, h, l, t };
-        })
-        .reverse();
-
-      spots.forEach((s) => {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ecd792";
-        ctx.fill();
-        ctx.strokeStyle = "#0f0e0c";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      });
-      pills.forEach(({ pin, w, h, l, t, x, y }) => {
-        ctx.globalAlpha = pin.alpha;
-        ctx.beginPath();
-        ctx.moveTo(x, t + h);
-        ctx.lineTo(x, y - 6);
-        ctx.strokeStyle = "rgba(236,215,146,0.7)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.roundRect(l, t, w, h, h / 2);
-        ctx.fillStyle = "rgba(38,35,28,0.94)";
-        ctx.fill();
-        ctx.fillStyle = "#fff";
-        ctx.fillText(pin.name, l + 12, t + h / 2 + 1);
-        ctx.globalAlpha = 1;
-      });
+      const w = ctx.measureText(label.name).width + 32;
+      const h = text + 20;
+      const l = spot.x - w / 2;
+      const t = spot.y - h - 26;
+      ctx.beginPath();
+      ctx.moveTo(spot.x, t + h);
+      ctx.lineTo(spot.x, spot.y);
+      ctx.strokeStyle = "rgba(236,215,146,0.7)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(spot.x, spot.y, 6, 0, Math.PI * 2);
+      ctx.fillStyle = "#ecd792";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(l, t, w, h, h / 2);
+      ctx.fillStyle = "rgba(38,35,28,0.94)";
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.fillText(label.name, l + 16, t + h / 2 + 1);
     };
 
     const tick = (now: number) => {
@@ -221,7 +209,7 @@ const ValleyMap = () => {
     <canvas
       ref={ref}
       role="img"
-      aria-label={`Relevo do Vale do Paraíba com ${cities.map((c) => c.name).join(", ")}`}
+      aria-label="Relevo ilustrativo do Vale do Paraíba"
       className="block h-[92vw] max-h-[640px] w-full cursor-grab touch-pan-y active:cursor-grabbing lg:h-[600px]"
     />
   );

@@ -93,31 +93,7 @@ export const steps: Step[] = [
   },
   {
     title: "Produção e entrega",
-    desc: "Imprimimos com qualidade e entregamos em até 48h.",
-  },
-];
-
-export type Testimonial = {
-  initials: string;
-  name: string;
-  role: string;
-  quote: string;
-};
-
-export const testimonials: Testimonial[] = [
-  {
-    initials: "AS",
-    name: "Ana Silva",
-    role: "Consultora de Beleza",
-    quote:
-      "Qualidade incrível! Os cartões ficaram perfeitos e chegaram antes do prazo.",
-  },
-  {
-    initials: "RM",
-    name: "Rafael Mendes",
-    role: "Fotógrafo",
-    quote:
-      "Atendimento rápido e profissional. Recomendo para qualquer empresa.",
+    desc: "Imprimimos com qualidade e cuidamos da entrega.",
   },
 ];
 

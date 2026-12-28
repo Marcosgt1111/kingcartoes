@@ -3,10 +3,13 @@
 import Image from "next/image";
 import { useForm, ValidationError } from "@formspree/react";
 import Reveal from "@/components/Reveal";
-import { WHATSAPP_URL } from "@/lib/data";
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/data";
 
 const CTASection = () => {
   const [state, handleSubmit] = useForm("xvgzqalp");
+  // Falhas de rede ou do servidor não pertencem a um campo, então têm aviso próprio.
+  const failed =
+    !state.submitting && !!state.errors && state.errors.getFieldErrors("email").length === 0;
 
   return (
     <section id="contato" className="md:px-6">
@@ -62,6 +65,12 @@ const CTASection = () => {
           )}
 
           <ValidationError prefix="E-mail" field="email" errors={state.errors} className="mt-3 text-[15px] text-[#ff9d8a]" />
+          {failed && (
+            <p role="alert" className="mt-3 max-w-[480px] text-[15px] text-[#ff9d8a]">
+              Não conseguimos enviar agora. Tente de novo ou fale com a gente pelo WhatsApp{" "}
+              <span className="whitespace-nowrap">{WHATSAPP_DISPLAY}</span>.
+            </p>
+          )}
 
           <p className="mt-5 text-[16px]">
             Prefere falar agora?{" "}

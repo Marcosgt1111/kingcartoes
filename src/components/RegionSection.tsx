@@ -3,9 +3,9 @@ import ValleyMap from "@/components/ValleyMap";
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/data";
 
 const facts = [
-  { title: "Entrega em até 48h", text: "Imprimimos com qualidade e entregamos rápido na região." },
+  { title: "Entrega geral", text: "Imprimimos no Vale do Paraíba e cuidamos da entrega do seu pedido." },
   { title: "Orçamento sem compromisso", text: "Fale pelo WhatsApp ou formulário e receba sua proposta." },
-  { title: "Na região desde 1998", text: "Mais de 500 clientes atendidos no Vale do Paraíba." },
+  { title: "Na região desde 1998", text: "Impressão profissional para empresas do Vale do Paraíba." },
 ];
 
 const RegionSection = () => (
@@ -13,7 +13,7 @@ const RegionSection = () => (
     <div className="container-page grid items-center gap-12 lg:grid-cols-[5fr_7fr]">
       <Reveal>
         <h2 id="regiao" className="title-lg">
-          Impresso no Vale, entregue no Vale
+          Impresso no Vale, com entrega geral
         </h2>
         <ul className="mt-9 space-y-7">
           {facts.map((fact) => (

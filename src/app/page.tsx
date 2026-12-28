@@ -6,7 +6,7 @@ import ProductsSection from "@/components/ProductsSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import RegionSection from "@/components/RegionSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
+import ClientsSection from "@/components/ClientsSection";
 import OrderSection from "@/components/OrderSection";
 import CTASection from "@/components/CTASection";
 
@@ -23,7 +23,7 @@ export default function Home() {
       <CapabilitiesSection />
       <StreetBanner />
       <RegionSection />
-      <TestimonialsSection />
+      <ClientsSection />
       <OrderSection />
       <CTASection />
     </>

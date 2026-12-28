@@ -15,7 +15,7 @@ Site desenvolvido para atender as necessidades do cliente.
 - **Design Responsivo**: O site é totalmente responsivo e pode ser acessado em desktops, tablets e smartphones.
 - **Identidade King of the Kings**: coroa do logo original em dourado e o leão em destaque logo na abertura.
 - **Monte seu pedido**: o visitante escolhe produto, arte e quantidade, e a mensagem sai pronta para o WhatsApp.
-- **Seções**: hero, vitrine com o leão, portfólio, produtos, como funciona, acabamentos e preços, região, depoimentos, pedido, contato e rodapé.
+- **Seções**: hero, vitrine com o leão, portfólio, produtos, como funciona, acabamentos e preços, região, clientes, pedido, contato e rodapé.
 - **Animações e Transições**: animações suaves de entrada que melhoram a experiência do usuário.
 
 ## 🎨 Design System
@@ -36,7 +36,7 @@ Site desenvolvido para atender as necessidades do cliente.
 src/
 ├── app/            # layout, página e estilos globais
 ├── components/     # uma seção por arquivo, mais Navbar, Footer, Logo e BusinessCard
-└── lib/data.ts     # produtos, depoimentos, etapas e links
+└── lib/data.ts     # produtos, etapas e links
 ```
   
 ## 📸 Capturas de Tela

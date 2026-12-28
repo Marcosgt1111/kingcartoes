@@ -14,7 +14,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "King Cartões | Gráfica no Vale do Paraíba",
   description:
-    "Cartões de visita, banners, panfletos, placas e imãs com impressão profissional e entrega em até 48h no Vale do Paraíba.",
+    "Cartões de visita, banners, panfletos, placas e imãs com impressão profissional no Vale do Paraíba e entrega geral.",
   keywords: [
     "gráfica Vale do Paraíba",
     "cartão de visita",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "King Cartões | Gráfica no Vale do Paraíba",
     description:
-      "Impressão profissional com entrega rápida no Vale do Paraíba. Peça seu orçamento.",
+      "Impressão profissional no Vale do Paraíba, com entrega geral. Peça seu orçamento.",
     type: "website",
     locale: "pt_BR",
   },

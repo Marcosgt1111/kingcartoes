@@ -1,9 +1,9 @@
 import QuickQuote from "@/components/QuickQuote";
 
 const stats = [
-  { value: "500+", label: "clientes atendidos" },
-  { value: "48h", label: "entrega rápida" },
-  { value: "5★", label: "avaliação média" },
+  { value: "Desde 1998", label: "no Vale do Paraíba" },
+  { value: "Arte", label: "criada ou ajustada" },
+  { value: "Entrega", label: "geral" },
 ];
 
 const HeroSection = () => (
