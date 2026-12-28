@@ -1,66 +1,126 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/Logo";
-import { navLinks, WHATSAPP_URL } from "@/lib/data";
+import { navLinks, products, WHATSAPP_URL } from "@/lib/data";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const close = () => setOpen(false);
-    window.addEventListener("resize", close);
-    return () => window.removeEventListener("resize", close);
+    const closeAll = () => {
+      setOpen(false);
+      setMenu(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeAll();
+    const onPointer = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) closeAll();
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    desktop.addEventListener("change", closeAll);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      desktop.removeEventListener("change", closeAll);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
   }, []);
 
+  const productGrid = (close: () => void) =>
+    products.map((product) => (
+      <a
+        key={product.slug}
+        href={`#${product.slug}`}
+        onClick={close}
+        className="flex items-center gap-3 rounded-lg p-2 transition-colors duration-200 hover:bg-white/[0.06]"
+      >
+        <span
+          className="relative h-14 w-16 shrink-0 overflow-hidden rounded-md"
+          style={{ background: product.backdrop }}
+        >
+          <Image src={product.image} alt="" fill sizes="64px" className="object-contain p-1.5" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[15px] font-semibold text-white">{product.name}</span>
+          <span className="block text-[13px] text-[#a8a49a]">{product.desc}</span>
+        </span>
+      </a>
+    ));
+
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-ink/95 backdrop-blur supports-[backdrop-filter]:bg-ink/80">
-      <div className="container-page flex h-14 items-center justify-between">
+    <header
+      ref={header}
+      onMouseLeave={() => setMenu(false)}
+      className="fixed inset-x-0 top-0 z-50 bg-ink/85 backdrop-blur-md"
+    >
+      <div className="container-page flex h-[72px] items-center justify-between gap-4 lg:h-[88px]">
         <Logo />
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[12px] text-white/65 transition-colors duration-200 hover:text-gold"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center lg:flex" aria-label="Principal">
+          {navLinks.map((link) =>
+            link.href === "#produtos" ? (
+              <button
+                key={link.href}
+                type="button"
+                aria-expanded={menu}
+                aria-controls="menu-produtos"
+                onMouseEnter={() => setMenu(true)}
+                onClick={() => setMenu(true)}
+                className={`flex min-h-[44px] items-center gap-1.5 px-4 text-[15px] transition-colors duration-200 ${
+                  menu ? "text-white" : "text-[#b8b4aa] hover:text-white"
+                }`}
+              >
+                {link.label}
+                <svg
+                  viewBox="0 0 10 6"
+                  aria-hidden
+                  className={`w-2.5 transition-transform duration-200 ${menu ? "rotate-180" : ""}`}
+                >
+                  <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </button>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                onMouseEnter={() => setMenu(false)}
+                className="flex min-h-[44px] items-center px-4 text-[15px] text-[#b8b4aa] transition-colors duration-200 hover:text-white"
+              >
+                {link.label}
+              </a>
+            )
+          )}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md bg-gold px-4 py-1.5 text-[12px] font-bold text-black transition-colors duration-200 hover:bg-[#d8b95c]"
+            className="btn-gold !min-h-[44px] !px-4 !text-[15px]"
           >
             Orçamento
           </a>
-
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
+            aria-controls="menu-mobile"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
-            className="flex h-8 w-8 flex-col items-center justify-center gap-[5px] rounded-md border border-white/10 md:hidden"
+            className="relative h-11 w-11 text-white lg:hidden"
           >
             <span
-              className={`block h-[1.5px] w-4 bg-white transition-transform duration-200 ${
-                open ? "translate-y-[6.5px] rotate-45" : ""
+              className={`absolute left-3 block h-[1.5px] w-5 bg-current transition-transform duration-200 ${
+                open ? "top-[21px] rotate-45" : "top-[18px]"
               }`}
             />
             <span
-              className={`block h-[1.5px] w-4 bg-white transition-opacity duration-200 ${
-                open ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block h-[1.5px] w-4 bg-white transition-transform duration-200 ${
-                open ? "-translate-y-[6.5px] -rotate-45" : ""
+              className={`absolute left-3 block h-[1.5px] w-5 bg-current transition-transform duration-200 ${
+                open ? "top-[21px] -rotate-45" : "top-[25px]"
               }`}
             />
           </button>
@@ -68,23 +128,35 @@ const Navbar = () => {
       </div>
 
       <div
-        className={`overflow-hidden border-t border-white/[0.06] bg-ink transition-[max-height] duration-300 md:hidden ${
-          open ? "max-h-64" : "max-h-0"
+        id="menu-produtos"
+        className={`absolute left-1/2 top-[84px] hidden w-[760px] -translate-x-1/2 rounded-xl border border-white/10 bg-[#1b1711] p-4 shadow-card transition-[opacity,visibility] duration-200 lg:block ${
+          menu ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <nav className="container-page flex flex-col py-2">
-          {navLinks.map((link) => (
-            <Link
+        <div className="grid grid-cols-2 gap-1">{productGrid(() => setMenu(false))}</div>
+      </div>
+
+      {open && (
+        <nav
+          id="menu-mobile"
+          aria-label="Principal"
+          className="container-page h-[calc(100dvh-72px)] overflow-y-auto bg-ink pb-8 lg:hidden"
+        >
+          <div className="grid gap-1 rounded-xl bg-[#201b14] p-2 sm:grid-cols-2">
+            {productGrid(() => setOpen(false))}
+          </div>
+          {navLinks.slice(1).map((link) => (
+            <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="border-b border-white/[0.04] py-3 text-[13px] text-white/65 last:border-none hover:text-gold"
+              className="flex min-h-[56px] items-center border-b border-white/10 px-2 text-[17px] text-white last:border-0"
             >
               {link.label}
-            </Link>
+            </a>
           ))}
         </nav>
-      </div>
+      )}
     </header>
   );
 };

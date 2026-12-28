@@ -1,35 +1,25 @@
 import Image from "next/image";
-import Link from "next/link";
 
-type LogoProps = {
-  size?: number;
-  className?: string;
-};
-
-const Logo = ({ size = 28, className = "" }: LogoProps) => (
-  <Link
-    href="/"
-    aria-label="King Cartões — página inicial"
-    className={`group flex items-center gap-2 ${className}`}
+/** Logo original (coroa + King of the Kings) ao lado do nome da gráfica. */
+const Logo = ({ className = "" }: { className?: string }) => (
+  <a
+    href="#inicio"
+    aria-label="King Cartões, King of the Kings, voltar ao início"
+    className={`flex items-center gap-3 ${className}`}
   >
-    <span
-      className="flex shrink-0 items-center justify-center rounded-md border border-gold/25 bg-gold/[0.12] p-1 transition-colors duration-200 group-hover:border-gold/50"
-      style={{ width: size, height: size }}
-    >
-      <Image
-        src="/images/logo.svg"
-        alt="Coroa King of the Kings"
-        width={size}
-        height={size}
-        priority
-        className="h-full w-full object-contain"
-      />
+    <Image
+      src="/images/site/king-of-the-kings.svg"
+      alt=""
+      width={470}
+      height={530}
+      priority
+      className="h-14 w-auto lg:h-16"
+    />
+    <span className="whitespace-nowrap text-[15px] font-bold leading-[1.15] tracking-[0.08em]">
+      <span className="block text-white">KING</span>
+      <span className="block text-gold">CARTÕES</span>
     </span>
-    <span className="text-[13px] font-bold leading-none tracking-[0.14em]">
-      <span className="text-white">KING</span>{" "}
-      <span className="text-gold">CARTÕES</span>
-    </span>
-  </Link>
+  </a>
 );
 
 export default Logo;

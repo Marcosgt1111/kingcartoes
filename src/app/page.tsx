@@ -1,18 +1,30 @@
 import HeroSection from "@/components/HeroSection";
+import { CardBanner, DuoBanner, StreetBanner } from "@/components/Banners";
+import ShowcaseSection from "@/components/ShowcaseSection";
+import PortfolioSection from "@/components/PortfolioSection";
 import ProductsSection from "@/components/ProductsSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
-import PortfolioSection from "@/components/PortfolioSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
+import CapabilitiesSection from "@/components/CapabilitiesSection";
+import RegionSection from "@/components/RegionSection";
+import ClientsSection from "@/components/ClientsSection";
+import OrderSection from "@/components/OrderSection";
 import CTASection from "@/components/CTASection";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
+      <ShowcaseSection />
+      <PortfolioSection />
+      <CardBanner />
       <ProductsSection />
       <HowItWorksSection />
-      <PortfolioSection />
-      <TestimonialsSection />
+      <DuoBanner />
+      <CapabilitiesSection />
+      <StreetBanner />
+      <RegionSection />
+      <ClientsSection />
+      <OrderSection />
       <CTASection />
     </>
   );
